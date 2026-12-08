@@ -48,7 +48,7 @@
         "react-dom": "19.3.0",
         "react-native": "0.88.1",
         "react-native-reanimated": "~4.7.1",
-        "react-native-snowfall": "*",
+        "react-native-snowfall": "file:..",
         "react-native-web": "~0.21.4",
       },
       "devDependencies": {
@@ -2099,7 +2099,7 @@
 
     "react-native-skia-apple-tvos": ["react-native-skia-apple-tvos@154.0.0", "", {}, "sha512-W06tUa+O3TJTYg5G+Lly/pwxE+2zKsmwJ/23yeR+25zSu7VmfdSz3VqFN3BM0jEioN4ASMm/0cMECocV7vxbMQ=="],
 
-    "react-native-snowfall": ["react-native-snowfall@0.1.2", "", { "peerDependencies": { "@shopify/react-native-skia": "*", "react": "*", "react-native": "*", "react-native-reanimated": "*" } }, "sha512-kp+ZufdyCNsSwG6fPlEJTM/ftpq3qWRYm3XrfTQwNBdCMe2tDJQ2KZSFv3FKMa4xmNvsS0s3BqQpuj185XTaxg=="],
+    "react-native-snowfall": ["react-native-snowfall@root:", {}],
 
     "react-native-snowfall-example": ["react-native-snowfall-example@workspace:example"],
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-const { spawnSyncWithAutoShell } = require('./util');
+const { spawnSyncWithAutoShell, copyAssets } = require('./util');
 const fs = require('fs');
 const path = require('path');
 
@@ -29,4 +29,7 @@ if (
 }
 
 const result = spawnSyncWithAutoShell('tsc', tscArgs, { stdio: 'inherit' });
+if (result.status === 0 && !SUBTARGETS.includes(target)) {
+  copyAssets(path.join(process.cwd(), 'src'), path.join(process.cwd(), 'build'));
+}
 process.exit(result.status ?? 1);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-const { spawnSyncWithAutoShell } = require('./util');
+const { spawnSyncWithAutoShell, copyAssets } = require('./util');
 const fs = require('fs');
 const path = require('path');
 
@@ -13,6 +13,7 @@ function run(cmd, args = []) {
 // Clean and build main
 fs.rmSync(path.join(process.cwd(), 'build'), { recursive: true, force: true });
 run('tsc');
+copyAssets(path.join(process.cwd(), 'src'), path.join(process.cwd(), 'build'));
 
 // Clean and build any existing subtargets
 for (const target of SUBTARGETS) {

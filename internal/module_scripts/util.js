@@ -14,4 +14,23 @@ function spawnSyncWithAutoShell(command, args, options) {
   return result;
 }
 
-module.exports = { spawnSyncWithAutoShell };
+const fs = require('fs');
+const path = require('path');
+
+// tsc only emits JS/TS — copy static assets (images, fonts) referenced by
+// require() in src/ over to build/ so the compiled output is self-contained.
+function copyAssets(srcDir, outDir) {
+  const extensions = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ttf', '.otf']);
+  if (!fs.existsSync(srcDir)) return;
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    const srcPath = path.join(srcDir, entry.name);
+    if (entry.isDirectory()) {
+      copyAssets(srcPath, path.join(outDir, entry.name));
+    } else if (extensions.has(path.extname(entry.name).toLowerCase())) {
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.copyFileSync(srcPath, path.join(outDir, entry.name));
+    }
+  }
+}
+
+module.exports = { spawnSyncWithAutoShell, copyAssets };
