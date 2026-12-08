@@ -1,18 +1,13 @@
+import { Canvas, Skia, Atlas, useRSXformBuffer, useImage } from '@shopify/react-native-skia';
 import { useMemo, useEffect } from 'react';
 import { useWindowDimensions, StyleSheet, Platform } from 'react-native';
 import {
-  Canvas,
-  Skia,
-  Atlas,
-  useRSXformBuffer,
-  useImage,
-} from '@shopify/react-native-skia';
-import {
   useSharedValue,
+  useFrameCallback,
   interpolate,
   cancelAnimation,
 } from 'react-native-reanimated';
-import { useFrameCallback } from 'react-native-reanimated';
+
 import { createParticle } from './helpers';
 import type { SnowfallProps } from './types';
 
@@ -42,9 +37,7 @@ const Snowfall = ({
   }, true);
 
   const particles = useMemo(() => {
-    return Array.from({ length: count }).map(() =>
-      createParticle({ duration, minSize, maxSize })
-    );
+    return Array.from({ length: count }).map(() => createParticle({ duration, minSize, maxSize }));
   }, [count, duration, minSize, maxSize]);
 
   const snowflakeImage = useImage(imagePath);
@@ -52,9 +45,7 @@ const Snowfall = ({
 
   const sprites = useMemo(() => {
     if (!image) return [];
-    return new Array(count).fill(
-      Skia.XYWHRect(0, 0, image.width(), image.height())
-    );
+    return new Array(count).fill(Skia.XYWHRect(0, 0, image.width(), image.height()));
   }, [count, image]);
 
   const imageWidth = useMemo(() => {
@@ -68,16 +59,14 @@ const Snowfall = ({
     const particle = particles[i];
     if (!particle || !image) return;
 
-    const adjustedProgress =
-      ((metronome.value + particle.deltas.delayOffset) / duration) % 1;
+    const adjustedProgress = ((metronome.value + particle.deltas.delayOffset) / duration) % 1;
 
     const baseXPosition = screenWidth * (particle.deltas.xPosition / 100);
 
     const swingOffset =
       particle.deltas.swingAmplitude *
       Math.sin(
-        2 * Math.PI * particle.deltas.swingFrequency * adjustedProgress +
-          particle.deltas.swingPhase
+        2 * Math.PI * particle.deltas.swingFrequency * adjustedProgress + particle.deltas.swingPhase
       );
     const xPosition = baseXPosition + swingOffset;
     const translateY = interpolate(
@@ -89,12 +78,7 @@ const Snowfall = ({
     const snowflakeSize = imageWidth / imageScale;
     const scale = particle.size / snowflakeSize;
 
-    val.set(
-      Math.cos(rotation) * scale,
-      Math.sin(rotation) * scale,
-      xPosition,
-      translateY
-    );
+    val.set(Math.cos(rotation) * scale, Math.sin(rotation) * scale, xPosition, translateY);
   });
 
   useEffect(() => {
@@ -108,7 +92,7 @@ const Snowfall = ({
   }
 
   return (
-    <Canvas style={styles.container} pointerEvents={'none'}>
+    <Canvas style={styles.container} pointerEvents="none">
       <Atlas image={image} sprites={sprites} transforms={transforms} />
     </Canvas>
   );

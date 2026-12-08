@@ -1,6 +1,9 @@
 {
-  "extends": "../tsconfig",
+  "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    // Avoid expo-cli auto-generating a tsconfig
-  }
+    "paths": {
+      "react-native-snowfall": ["../src/index"]
+    }
+  },
+  "include": ["src", "App.js", "*.js", "*.ts", "*.tsx"]
 }

@@ -1,0 +1,18 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.snowfall'
+version = '0.2.0'
+
+android {
+  namespace "expo.modules.snowfall"
+  defaultConfig {
+    versionCode 1
+    versionName "0.2.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
